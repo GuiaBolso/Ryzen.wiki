@@ -160,5 +160,24 @@ Após o input schema vem a lista de steps que executam as ações do workflow, h
 ```
 O Step de script recebe como paramêtro de entrada um **ReadOnlyPayload** que dá acesso as todos os dados gerados no workflow até a execução do step. E deve devolver um JsonElement.
 
+* **OUTPUT:** Deve ser o último step de todos workflows. Nele é criado o json de saída que será entregue ao client. Ex:
+
+```kotlin
+    output {
+        outputTemplate {
+            "someValue" Is { "$.value" From "some.Step" }
+            "someOtherValue" Is { 42 }
+        }
+    }
+```
+Nesse exemplo o JSON gerado será:
+```javascript
+{
+  "someValue": "Some value extracted from 'some.Step'",
+  "someOtherValue": 42
+}
+```
+
+
 
 
